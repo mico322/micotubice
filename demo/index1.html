@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABC Cafe — Contemporary Coffee Lab & Gathering</title>
+    
+    <!-- Premium Fonts: Syne for structural headings, DM Sans for high readability -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,600;1,9..40,400&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --bg-base: #F5F6F3;         /* Soft Cream Slate */
+            --bg-card: #FFFFFF;
+            --brand-green: #3D4A3E;     /* Deep Sage / Matcha Forest */
+            --brand-lime: #D2E68B;      /* Kinetic Electric Lime Accent */
+            --text-dark: #1E221E;
+            --text-muted: #626A62;
+            --border-ui: #E1E5DF;
+            --radius-flat: 4px;         /* Editorial sharp clean corners */
+            --radius-round: 32px;       /* Dynamic organic shapes */
+            --transition-bounce: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            --transition-fluid: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'DM Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding: 16px; /* Framed container look */
+        }
+
+        /* Framed Canvas Layout */
+        .canvas-frame {
+            border: 1px solid var(--border-ui);
+            background: var(--bg-card);
+            border-radius: var(--radius-round);
+            overflow: hidden;
+            max-width: 1400px;
+            margin: 0 auto;
+            box-shadow: 0 10px 40px rgba(61, 74, 62, 0.04);
+        }
+
+        /* Header / Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 32px 40px;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-ui);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: 'Syne', sans-serif;
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: var(--brand-green);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .logo::before {
+            content: '';
+            width: 10px;
+            height: 10px;
+            background: var(--brand-lime);
+            border-radius: 50%;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 14px;
+            transition: var(--transition-fluid);
+        }
+
+        .nav-links a:hover {
+            color: var(--brand-green);
+        }
+
+        /* Modern Asymmetrical Hero */
+        .hero {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            min-height: 80vh;
+            border-bottom: 1px solid var(--border-ui);
+        }
+
+        .hero-content {
+            padding: 80px 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            background: linear-gradient(135deg, #FAFBF9 0%, #F5F6F3 100%);
+        }
+
+        .tagline {
+            background: var(--brand-green);
+            color: white;
+            padding: 6px 16px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-radius: var(--radius-round);
+            margin-bottom: 24px;
+        }
+
+        .hero-content h1 {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(42px, 5vw, 68px);
+            line-height: 1.05;
+            font-weight: 800;
+            letter-spacing: -2px;
+            color: var(--brand-green);
+            margin-bottom: 24px;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            color: var(--text-muted);
+            max-width: 520px;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        /* Kinetic Button Design */
+        .action-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 36px;
+            background: var(--brand-green);
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            border-radius: var(--radius-round);
+            transition: var(--transition-bounce);
+            border: 1px solid transparent;
+        }
+
+        .action-btn:hover {
+            transform: scale(1.03);
+            background: var(--text-dark);
+            box-shadow: 0 10px 25px rgba(30, 34, 30, 0.15);
+        }
+
+        .hero-image {
+            background: url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=2070&auto=format&fit=crop') center center/cover;
+            position: relative;
+            min-height: 400px;
+        }
+
+        .hero-image::after {
+            content: '';
+            position: absolute;
+            bottom: 30px;
+            left: -40px;
+            width: 80px;
+            height: 80px;
+            background: var(--brand-lime);
+            border-radius: var(--radius-round);
+            z-index: 5;
+        }
+
+        /* General Section Frame */
+        section {
+            padding: 100px 60px;
+            border-bottom: 1px solid var(--border-ui);
+        }
+
+        .section-split {
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 60px;
+        }
+
+        .section-sticky-meta h2 {
+            font-family: 'Syne', sans-serif;
+            font-size: 40px;
+            line-height: 1.1;
+            letter-spacing: -1px;
+            color: var(--brand-green);
+            margin-bottom: 16px;
+        }
+
+        .section-sticky-meta p {
+            color: var(--text-muted);
+            font-size: 15px;
+        }
+
+        /* Modern Feature Blocks */
+        .experience-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .exp-card {
+            background: var(--bg-base);
+            padding: 40px;
+            border-radius: 20px;
+            transition: var(--transition-fluid);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 240px;
+        }
+
+        .exp-card:hover {
+            background: white;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.03);
+            transform: translateY(-4px);
+        }
+
+        .exp-icon {
+            background: var(--brand-green);
+            color: white;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin-bottom: 40px;
+        }
+
+        .exp-card h3 {
+            font-family: 'Syne', sans-serif;
+            font-size: 20px;
+            color: var(--brand-green);
+            margin-bottom: 8px;
+        }
+
+        .exp-card p {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* Fresh Menu Tabs Layout */
+        .fresh-menu-box {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .menu-tabs {
+            display: flex;
+            gap: 12px;
+            background: var(--bg-base);
+            padding: 6px;
+            border-radius: var(--radius-round);
+            align-self: flex-start;
+        }
+
+        .tab-trigger {
+            background: transparent;
+            border: none;
+            padding: 10px 24px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-muted);
+            border-radius: var(--radius-round);
+            cursor: pointer;
+            transition: var(--transition-fluid);
+        }
+
+        .tab-trigger.active {
+            background: white;
+            color: var(--brand-green);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .menu-deck {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .menu-row {
+            background: #ffffff;
+            border: 1px solid var(--border-ui);
+            padding: 24px;
+            border-radius: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition-fluid);
+        }
+
+        .menu-row:hover {
+            border-color: var(--brand-green);
+            transform: scale(1.01);
+        }
+
+        .menu-row h4 {
+            font-family: 'Syne', sans-serif;
+            font-size: 16px;
+            color: var(--brand-green);
+            margin-bottom: 4px;
+        }
+
+        .menu-row p {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .menu-tag-price {
+            background: var(--brand-lime);
+            color: var(--brand-green);
+            padding: 8px 16px;
+            font-weight: 700;
+            font-size: 14px;
+            border-radius: var(--radius-round);
+        }
+
+        /* Modern Split Grid Context & Form */
+        .contact-workspace {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: #FAFBF9;
+            border-radius: var(--radius-round);
+            overflow: hidden;
+            border: 1px solid var(--border-ui);
+        }
+
+        .contact-panel-info {
+            padding: 60px;
+            background: var(--brand-green);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .contact-panel-info h2 {
+            font-family: 'Syne', sans-serif;
+            font-size: 44px;
+            letter-spacing: -1.5px;
+            line-height: 1.1;
+        }
+
+        .meta-links {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            margin-top: 40px;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .meta-item i {
+            color: var(--brand-lime);
+        }
+
+        .fresh-form-wrapper {
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .input-pair {
+            position: relative;
+            margin-bottom: 24px;
+        }
+
+        .input-pair input, .input-pair select {
+            width: 100%;
+            padding: 16px;
+            background: white;
+            border: 1px solid var(--border-ui);
+            border-radius: 12px;
+            outline: none;
+            font-size: 15px;
+            transition: var(--transition-fluid);
+            color: var(--text-dark);
+        }
+
+        .input-pair input:focus, .input-pair select:focus {
+            border-color: var(--brand-green);
+            box-shadow: 0 0 0 4px rgba(61, 74, 62, 0.06);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: var(--brand-green);
+            color: white;
+            border: none;
+            border-radius: var(--radius-round);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-fluid);
+        }
+
+        .submit-btn:hover {
+            background: var(--text-dark);
+        }
+
+        footer {
+            padding: 40px;
+            text-align: center;
+            font-size: 14px;
+            color: var(--text-muted);
+            background: #FAFBF9;
+        }
+
+        /* Screen Optimization Breakpoints */
+        @media (max-width: 992px) {
+            .hero, .section-split, .contact-workspace {
+                grid-template-columns: 1fr;
+            }
+            .hero-content, section, .contact-panel-info, .fresh-form-wrapper {
+                padding: 40px 24px;
+            }
+            .experience-grid, .menu-deck {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="canvas-frame">
+        <!-- Structural Nav Navigation -->
+        <nav>
+            <a href="#" class="logo">ABC CAFE</a>
+            <div class="nav-links">
+                <a href="#about">Space</a>
+                <a href="#experience">Menu</a>
+                <a href="#contact">Reservations</a>
+            </div>
+        </nav>
+
+        <!-- Fresh Asymmetric Hero -->
+        <header class="hero">
+            <div class="hero-content">
+                <span class="tagline">Now Open in Virac</span>
+                <h1>Kinetic Coffee, Conscious Space.</h1>
+                <p>A neighborhood lab engineered for precision profile pour-overs, premium matcha, and local creative focus blocks.</p>
+                <a href="#contact" class="action-btn">Assemble Here <i class="lucide" data-lucide="arrow-up-right"></i></a>
+            </div>
+            <div class="hero-image"></div>
+        </header>
+
+        <!-- Dynamic Space Info -->
+        <section id="about" class="section-split">
+            <div class="section-sticky-meta">
+                <h2>The Framework</h2>
+                <p>We approach hospitality through structural simplicity: Direct-trade single estates, seasonal pastry drops, and uncompromised productivity utilities.</p>
+            </div>
+            <div class="experience-grid">
+                <div class="exp-card">
+                    <div class="exp-icon"><i class="lucide" data-lucide="zap"></i></div>
+                    <div>
+                        <h3>Specialty Hub</h3>
+                        <p>Certified batch variants calibrated with multi-stage mineral water systems.</p>
+                    </div>
+                </div>
+                <div class="exp-card">
+                    <div class="exp-icon"><i class="lucide" data-lucide="box"></i></div>
+                    <div>
+                        <h3>Modular Layout</h3>
+                        <p>Ergonomic bench variants, high-volume electrical distributions, and fiber backbones.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tabbed Menu Segment -->
+        <section id="experience" class="section-split">
+            <div class="section-sticky-meta">
+                <h2>Curated Provisions</h2>
+                <p>Select clean macros, seasonal botanicals, or standard daily formulas crafted on demand.</p>
+            </div>
+            <div class="fresh-menu-box">
+                <div class="menu-tabs">
+                    <button class="tab-trigger active" onclick="switchDynamicCategory('all')">All Provisions</button>
+                    <button class="tab-trigger" onclick="switchDynamicCategory('brews')">Brews</button>
+                    <button class="tab-trigger" onclick="switchDynamicCategory('kitchen')">Kitchen</button>
+                </div>
+                <div class="menu-deck" id="dynamic-menu-target">
+                    <!-- Javascript injection engine handles views below -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Structural Block Form & Context Info -->
+        <section id="contact" style="border-bottom: none;">
+            <div class="contact-workspace">
+                <div class="contact-panel-info">
+                    <div>
+                        <h2>Access the Lounge.</h2>
+                        <div class="meta-links">
+                            <div class="meta-item">
+                                <i class="lucide" data-lucide="clock"></i>
+                                <div>07:00 AM – 09:00 PM Daily</div>
+                            </div>
+                            <div class="meta-item">
+                                <i class="lucide" data-lucide="map"></i>
+                                <div>Centro District, Virac, Catanduanes</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="font-size: 13px; color: rgba(255,255,255,0.6);">Drop-ins welcome. Table priority goes to advanced digital bookings.</div>
+                </div>
+                <div class="fresh-form-wrapper">
+                    <form onsubmit="alert('System Confirmed.'); return false;">
+                        <div class="input-pair">
+                            <input type="text" placeholder="Identity / Name" required>
+                        </div>
+                        <div class="input-pair">
+                            <input type="email" placeholder="Communication / Email" required>
+                        </div>
+                        <div class="input-pair">
+                            <select required>
+                                <option value="" disabled selected>Allocation / Party Size</option>
+                                <option>Solo Focus Session (1 Pax)</option>
+                                <option>Dual Collaboration (2 Pax)</option>
+                                <option>Group Assembly (3-6 Pax)</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="submit-btn">Verify Booking</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p>&copy; 2026 </p>
+        </footer>
+    </div>
+
+    <!-- Interface Logic Engine -->
+    <script>
+        // Init Icons
+        lucide.createIcons();
+
+        // Menu Data Payload
+        const menuPayload = [
+            { id: 1, category: 'brews', name: 'Cold-Pressed Matcha Tonic', desc: 'Uji matcha, organic tonic reduction, lime essence.', price: '$6.00' },
+            { id: 2, category: 'brews', name: 'Flash-Chill Nitro Brew', desc: 'Direct-trade Ethiopian lot steeped for 16h.', price: '$5.50' },
+            { id: 3, category: 'kitchen', name: 'Charred Sourdough Avocado Tartine', desc: 'Wild micro-greens, sea salt flakes, chili crunch.', price: '$11.00' },
+            { id: 4, category: 'kitchen', name: 'Smoked Salmon Protein Flatbread', desc: 'Dill cream reduction, capers, pickled shallots.', price: '$13.50' }
+        ];
+
+        function renderDynamicMenu(filterType = 'all') {
+            const container = document.getElementById('dynamic-menu-target');
+            container.innerHTML = '';
+            
+            const compiledList = filterType === 'all' ? menuPayload : menuPayload.filter(item => item.category === filterType);
+            
+            compiledList.forEach(item => {
+                const element = document.createElement('div');
+                element.className = 'menu-row';
+                element.innerHTML = `
+                    <div>
+                        <h4>${item.name}</h4>
+                        <p>${item.desc}</p>
+                    </div>
+                    <div class="menu-tag-price">${item.price}</div>
+                `;
+                container.appendChild(element);
+            });
+        }
+
+        function switchDynamicCategory(category) {
+            // Manage UI states
+            document.querySelectorAll('.tab-trigger').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Fire layout engine
+            renderDynamicMenu(category);
+        }
+
+        // Boot system dynamic elements
+        document.addEventListener('DOMContentLoaded', () => renderDynamicMenu('all'));
+    </script>
+</body>
+</html>
