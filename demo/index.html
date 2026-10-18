@@ -1,110 +1,328 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Modern Yellow Orb Counter</title>
-    <style>
-        /* Minimalist Light Setup */
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background-color: #ffffff; /* Clean White Background */
-            font-family: system-ui, -apple-system, sans-serif;
-            overflow: hidden;
-        }
-
-        .wrapper {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            width: 100%;
-        }
-
-        /* The Glossy Yellow Ball */
-        .yellow-ball {
-            width: 65vw;
-            max-width: 250px;
-            min-width: 130px;
-            aspect-ratio: 1 / 1;
-            
-            /* Rich Yellow Base with Subtle 3D Depth */
-            background: radial-gradient(circle at 35% 35%, #ffea00 0%, #ffd600 60%, #e6be00 100%);
-            border-radius: 50%;
-            
-            /* Clean, modern shadows instead of harsh black blobs */
-            box-shadow: 
-                0 20px 40px rgba(230, 190, 0, 0.35),
-                inset -6px -6px 20px rgba(0, 0, 0, 0.1),
-                inset 8px 8px 15px rgba(255, 255, 255, 0.6);
-            
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            
-            /* Bold Black Typography */
-            color: #000000;
-            font-size: clamp(2.5rem, 9vw, 5rem);
-            font-weight: 800;
-            font-variant-numeric: tabular-nums; /* Prevents text shifting as numbers grow */
-            letter-spacing: -1px;
-            
-            /* Smooth transitions for hover/click states */
-            cursor: pointer;
-            user-select: none;
-            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
-        }
-
-        /* Interaction States */
-        .yellow-ball:hover {
-            transform: translateY(-4px) scale(1.03);
-            box-shadow: 
-                0 25px 45px rgba(230, 190, 0, 0.45),
-                inset -6px -6px 20px rgba(0, 0, 0, 0.08),
-                inset 8px 8px 15px rgba(255, 255, 255, 0.7);
-        }
-
-        /* Springy Pop Animation applied via JS on click */
-        .pop {
-            animation: bounceEffect 0.3s cubic-bezier(0.25, 1, 0.5, 1);
-        }
-
-        @keyframes bounceEffect {
-            0% { transform: scale(0.92); }
-            45% { transform: scale(1.08); }
-            70% { transform: scale(0.97); }
-            100% { transform: scale(1); }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Corporate Office Hours — Free Live Webinar</title>
+  <meta name="description" content="Corporate Office Hours: a free live webinar on navigating work, meetings, and career growth without losing your mind. Save your seat." />
+  <meta property="og:title" content="Corporate Office Hours — Free Live Webinar" />
+  <meta property="og:description" content="One hour. Real talk. Zero death-by-PowerPoint. Save your seat." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
-    <div class="wrapper">
-        <div class="yellow-ball" id="ball">1</div>
+  <!-- NAV -->
+  <header class="nav" id="top">
+    <a class="logo" href="#top">office<span>hours</span>☕</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#learn">What you'll get</a>
+      <a href="#agenda">Agenda</a>
+      <a href="#speakers">Speakers</a>
+      <a href="#faq">FAQ</a>
+      <a href="#register" class="btn btn-small">Save my seat</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+
+      <div class="hero-inner">
+        <div class="hero-copy reveal">
+          <span class="pill">✨ Free live webinar · Limited seats</span>
+          <h1>Corporate <em>Office Hours</em>,<br />but make it actually useful.</h1>
+          <p class="lead">
+            One hour. Real talk about meetings, burnout, promotions, and surviving the group chat.
+            Bring your questions — we'll bring the answers (and zero death-by-PowerPoint).
+          </p>
+
+          <div class="event-meta">
+            <div><span>📅</span><strong id="eventDate">Thu, Oct 22</strong></div>
+            <div><span>⏰</span><strong id="eventTime">10:00 AM PHT</strong></div>
+            <div><span>💻</span><strong>Live on Zoom</strong></div>
+          </div>
+
+          <div class="hero-cta">
+            <a href="#register" class="btn">Save my seat — it's free</a>
+            <a href="#agenda" class="btn btn-ghost">See the agenda</a>
+          </div>
+          <p class="spots"><span class="dot"></span><span id="spotsLeft">—</span> spots left</p>
+        </div>
+
+        <aside class="countdown-card reveal" aria-label="Countdown to the webinar">
+          <p class="card-label">Doors open in</p>
+          <div class="countdown" id="countdown">
+            <div><b id="cdDays">00</b><small>days</small></div>
+            <div><b id="cdHours">00</b><small>hrs</small></div>
+            <div><b id="cdMins">00</b><small>min</small></div>
+            <div><b id="cdSecs">00</b><small>sec</small></div>
+          </div>
+          <p class="card-foot">☕ Grab your iced oat latte. We start on time.</p>
+          <span class="sticker">FREE<br />RSVP</span>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TICKER -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track" id="tickerTrack">
+        <span>this meeting could've been an email</span><span>✦</span>
+        <span>reply-all survivors welcome</span><span>✦</span>
+        <span>circle back, but make it productive</span><span>✦</span>
+        <span>no cameras required</span><span>✦</span>
+        <span>q&amp;a that actually answers</span><span>✦</span>
+      </div>
     </div>
 
-    <script>
-        const ball = document.getElementById('ball');
-        let count = 1;
+    <!-- SOCIAL PROOF -->
+    <section class="proof reveal">
+      <p>Join <strong id="attendeeCount">2,400+</strong> professionals from teams at</p>
+      <div class="logos">
+        <span>Northwind</span><span>Lumora</span><span>Brightpath</span><span>Quillworks</span><span>Fernhill &amp; Co.</span>
+      </div>
+    </section>
 
-        ball.addEventListener('click', () => {
-            count++;
-            ball.textContent = count;
-            
-            // Trigger the snappy click animation
-            ball.classList.remove('pop');
-            void ball.offsetWidth; // Force CSS refresh
-            ball.classList.add('pop');
-        });
-    </script>
+    <!-- WHAT YOU'LL LEARN -->
+    <section class="section" id="learn">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">What you'll get</span>
+          <h2>Four things you'll walk away with</h2>
+          <p>No fluff, no buzzword bingo. Just stuff you can use Monday morning.</p>
+        </div>
 
+        <div class="cards">
+          <article class="card c-pink reveal">
+            <div class="icon">📆</div>
+            <h3>Meeting detox</h3>
+            <p>A simple framework to cut your calendar by a third without ruffling feathers.</p>
+          </article>
+          <article class="card c-sage reveal">
+            <div class="icon">🪫</div>
+            <h3>Burnout buffers</h3>
+            <p>Boundaries that actually stick — scripts included for "can you just hop on a quick call?"</p>
+          </article>
+          <article class="card c-mustard reveal">
+            <div class="icon">📈</div>
+            <h3>Visibility without cringe</h3>
+            <p>How to show your impact and ask for the promotion without sounding like a LinkedIn post.</p>
+          </article>
+          <article class="card c-lavender reveal">
+            <div class="icon">🧠</div>
+            <h3>Live Q&amp;A</h3>
+            <p>Anonymous questions welcome. We'll tackle the awkward ones first.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- AGENDA -->
+    <section class="section section-alt" id="agenda">
+      <div class="container narrow">
+        <div class="section-head reveal">
+          <span class="eyebrow">The agenda</span>
+          <h2>60 minutes. We respect your time.</h2>
+        </div>
+
+        <ol class="timeline">
+          <li class="reveal"><time>0:00</time><div><h3>Warm-up &amp; vibe check</h3><p>Quick poll: what's draining your week the most?</p></div></li>
+          <li class="reveal"><time>0:10</time><div><h3>The Meeting Detox Method</h3><p>Audit, decline, delegate — in that order.</p></div></li>
+          <li class="reveal"><time>0:25</time><div><h3>Boundaries &amp; burnout buffers</h3><p>Real scripts you can copy-paste.</p></div></li>
+          <li class="reveal"><time>0:40</time><div><h3>Open Q&amp;A (the good part)</h3><p>Live and anonymous questions answered on air.</p></div></li>
+          <li class="reveal"><time>0:55</time><div><h3>Wrap-up + free toolkit</h3><p>Templates and checklists sent to your inbox.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- SPEAKERS -->
+    <section class="section" id="speakers">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Your hosts</span>
+          <h2>Meet the humans behind it</h2>
+        </div>
+
+        <div class="speakers">
+          <article class="speaker reveal">
+            <div class="avatar a1">MR</div>
+            <h3>Maya Reyes</h3>
+            <p class="role">Head of People &amp; Culture</p>
+            <p>12 years turning chaotic orgs into places people actually want to work. Calendar minimalist.</p>
+          </article>
+          <article class="speaker reveal">
+            <div class="avatar a2">JT</div>
+            <h3>Jordan Tan</h3>
+            <p class="role">Leadership Coach</p>
+            <p>Helps mid-career pros level up without the hustle-culture hangover. Strong opinions on reply-all.</p>
+          </article>
+          <article class="speaker reveal">
+            <div class="avatar a3">SK</div>
+            <h3>Sam Kapoor</h3>
+            <p class="role">Workplace Strategist</p>
+            <p>Ex-consultant, current boundary enthusiast. Will absolutely ask you to turn that into a doc.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Love notes</span>
+          <h2>What past attendees said</h2>
+        </div>
+        <div class="quotes">
+          <blockquote class="reveal">
+            “I cancelled four recurring meetings the same afternoon. My manager thanked me.”
+            <cite>— Priya, Product Ops</cite>
+          </blockquote>
+          <blockquote class="reveal">
+            “Finally a webinar that didn't feel like homework. The scripts alone were worth it.”
+            <cite>— Marco, Finance</cite>
+          </blockquote>
+          <blockquote class="reveal">
+            “Anonymous Q&amp;A is a game changer. Asked the question I'd been too scared to ask for years.”
+            <cite>— Dani, Marketing</cite>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- REGISTER -->
+    <section class="section register" id="register">
+      <div class="container reg-grid">
+        <div class="reg-copy reveal">
+          <span class="eyebrow">Save your seat</span>
+          <h2>Ready to take back your calendar?</h2>
+          <p>Fill this out and we'll send the Zoom link, a calendar invite, and a reminder so you don't forget (we know).</p>
+          <ul class="checks">
+            <li>✅ 100% free, no credit card</li>
+            <li>✅ Replay sent to everyone who registers</li>
+            <li>✅ Free toolkit with templates &amp; scripts</li>
+          </ul>
+        </div>
+
+        <div class="form-wrap reveal">
+          <form id="regForm" novalidate>
+            <div class="field">
+              <label for="name">Full name</label>
+              <input id="name" name="name" type="text" placeholder="Alex Rivera" autocomplete="name" required />
+              <span class="error" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <label for="email">Work email</label>
+              <input id="email" name="email" type="email" placeholder="alex@company.com" autocomplete="email" required />
+              <span class="error" aria-live="polite"></span>
+            </div>
+
+            <div class="row">
+              <div class="field">
+                <label for="company">Company</label>
+                <input id="company" name="company" type="text" placeholder="Acme Inc." autocomplete="organization" required />
+                <span class="error" aria-live="polite"></span>
+              </div>
+              <div class="field">
+                <label for="role">Role level</label>
+                <select id="role" name="role" required>
+                  <option value="">Select one…</option>
+                  <option>Individual contributor</option>
+                  <option>Team lead</option>
+                  <option>Manager</option>
+                  <option>Director+</option>
+                  <option>HR / People team</option>
+                </select>
+                <span class="error" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="topic">What are you most keen to hear about?</label>
+              <select id="topic" name="topic">
+                <option>Meeting overload</option>
+                <option>Burnout &amp; boundaries</option>
+                <option>Getting promoted</option>
+                <option>Managing up</option>
+                <option>Everything, honestly</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="question">Got a question for the hosts? <small>(optional)</small></label>
+              <textarea id="question" name="question" rows="3" placeholder="Ask away — we'll keep it anonymous."></textarea>
+            </div>
+
+            <label class="check">
+              <input type="checkbox" id="consent" name="consent" required />
+              <span>I agree to receive the webinar link and a couple of follow-up emails. Unsubscribe anytime.</span>
+            </label>
+            <span class="error" id="consentError" aria-live="polite"></span>
+
+            <button type="submit" class="btn btn-block" id="submitBtn">Save my seat 🎟️</button>
+            <p class="fineprint">🔒 We never share your info. Pinky promise.</p>
+          </form>
+
+          <!-- Success state -->
+          <div class="success" id="success" hidden>
+            <div class="success-emoji">🎉</div>
+            <h3>You're in, <span id="successName">friend</span>!</h3>
+            <p>Check <strong id="successEmail"></strong> for your Zoom link. Add it to your calendar so you don't forget:</p>
+            <div class="success-actions">
+              <button class="btn" id="addCal">📅 Add to calendar</button>
+              <button class="btn btn-ghost" id="shareBtn">🔗 Invite a coworker</button>
+            </div>
+            <button class="link-btn" id="resetForm">Register someone else</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-alt" id="faq">
+      <div class="container narrow">
+        <div class="section-head reveal">
+          <span class="eyebrow">FAQ</span>
+          <h2>Questions you might have</h2>
+        </div>
+        <div class="faq">
+          <details class="reveal"><summary>Is it really free?</summary><p>Yes. Free to attend, free replay, free toolkit. We just want a full room.</p></details>
+          <details class="reveal"><summary>Do I need to turn my camera on?</summary><p>Nope. Camera-optional, pajama-bottoms-friendly.</p></details>
+          <details class="reveal"><summary>What if I can't make it live?</summary><p>Register anyway — everyone who signs up gets the replay within 24 hours.</p></details>
+          <details class="reveal"><summary>Can I bring my team?</summary><p>Please do! Use the "Invite a coworker" button after you register, or share this page.</p></details>
+          <details class="reveal"><summary>Will there be slides?</summary><p>A few, and they're pretty. Mostly it's conversation and live Q&amp;A.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="final-cta">
+      <div class="container reveal">
+        <h2>Your calendar called.<br />It wants a break.</h2>
+        <a href="#register" class="btn btn-light">Save my seat — free</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p><strong>office<span>hours</span>☕</strong> · A free webinar series for people who work</p>
+    <p class="small">© <span id="year"></span> Corporate Office Hours. <a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="#">Contact</a></p>
+  </footer>
+
+  <!-- Sticky mobile CTA -->
+  <a href="#register" class="sticky-cta" id="stickyCta">Save my seat 🎟️</a>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+
+  <script src="script.js"></script>
 </body>
 </html>

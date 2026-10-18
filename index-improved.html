@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Mico Tubice | Graphic Designer, Web Developer & Video Editor</title>
+  <meta name="description" content="Mico Tubice is a Filipino graphic designer, web developer and video editor. Social media graphics, Amazon listing & storefront design, branding mockups, Figma UI and responsive websites.">
+  <meta name="theme-color" content="#3498db">
+
+  <!-- Social preview (when your link is shared in chats / job boards) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mico Tubice | Graphic Designer & Web Developer">
+  <meta property="og:description" content="Portfolio of social media graphics, Amazon storefronts, mockups, video edits and websites.">
+  <meta property="og:image" content="./assets/images/hero-banner.png">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="shortcut icon" href="./favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Fixed: the weight syntax was invalid (wght=500;700), so the font weights never loaded -->
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./assets/css/style.css">
+
+  <link rel="preload" as="image" href="./assets/images/hero-banner.png">
+
+  <style>
+    html { scroll-behavior: smooth; }
+
+    /* ----------------------------------
+       Theme
+    ------------------------------------- */
+    .theme-toggle-btn {
+      background: none; border: none; font-size: 20px; cursor: pointer; padding: 8px;
+      color: inherit; display: flex; align-items: center; justify-content: center;
+      transition: transform 0.3s ease;
+    }
+    .theme-toggle-btn:hover { transform: scale(1.1); }
+
+    body.dark-theme { background-color: #121212; color: #e0e0e0; }
+    body.dark-theme .header,
+    body.dark-theme .navbar { background-color: #1a1a1a; color: #ffffff; }
+    body.dark-theme .about-card,
+    body.dark-theme .contact-card,
+    body.dark-theme .matrix-control-btn,
+    body.dark-theme .mx-card,
+    body.dark-theme .mx-fact,
+    body.dark-theme .mx-chip { background-color: #1e1e1e; color: #ffffff; box-shadow: 0 4px 20px rgba(0,0,0,0.4); }
+    body.dark-theme .section-text,
+    body.dark-theme .hero-sub,
+    body.dark-theme .mx-card p { color: #b0b0b0 !important; }
+    body.dark-theme .navbar-link { color: #e0e0e0; }
+    body.dark-theme .matrix-control-btn.active { background-color: #3498db; color: #ffffff; }
+    body.dark-theme .mx-footer { background: #0c0c0c; }
+
+    .back-to-top {
+      position: fixed; bottom: 30px; right: 30px; background-color: #3498db; color: #fff;
+      width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center;
+      justify-content: center; font-size: 20px; cursor: pointer; opacity: 0; visibility: hidden;
+      transition: all 0.3s ease; z-index: 999; border: none; box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    .back-to-top.active { opacity: 1; visibility: visible; }
+    .back-to-top:hover { background-color: #2980b9; transform: translateY(-3px); }
+
+    .typing-text::after { content: '|'; animation: blink 0.7s infinite; }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+    /* Keyboard focus that is actually visible */
+    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 3px solid #3498db; outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: absolute; left: -999px; top: 8px; background: #3498db; color: #fff;
+      padding: 10px 16px; border-radius: 6px; z-index: 3000;
+    }
+    .skip-link:focus { left: 8px; }
+
+    /* ----------------------------------
+       Scroll progress
+    ------------------------------------- */
+    .scroll-progress-container { position: fixed; top: 0; left: 0; width: 100%; height: 4px; z-index: 1001; pointer-events: none; }
+    .scroll-progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, #3498db, #9b59b6, #2ecc71); transition: width 0.1s linear; }
+
+    /* ----------------------------------
+       Hero
+    ------------------------------------- */
+    .hero { position: relative; overflow: hidden; }
+    #heroCanvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+    .hero .container { position: relative; z-index: 2; }
+
+    .mx-roles { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .mx-role {
+      font-size: 12px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase;
+      padding: 6px 12px; border-radius: 30px; background: rgba(52,152,219,.12); color: #2a7fba;
+    }
+    body.dark-theme .mx-role { background: rgba(52,152,219,.2); color: #7cc0f0; }
+
+    .hero-sub { color: #333; max-width: 520px; }
+    .mx-cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+    .mx-btn-ghost {
+      display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; border-radius: 30px;
+      border: 2px solid #3498db; color: #3498db; font-weight: 700; background: transparent;
+      transition: all .3s ease; text-decoration: none;
+    }
+    .mx-btn-ghost:hover { background: #3498db; color: #fff; transform: translateY(-2px); }
+
+    /* ----------------------------------
+       Quick facts strip (the first thing a recruiter wants)
+    ------------------------------------- */
+    .mx-facts { padding: 0 0 10px; }
+    .mx-facts-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px;
+    }
+    .mx-fact {
+      display: flex; align-items: flex-start; gap: 12px; padding: 16px 18px; border-radius: 14px;
+      background: #fff; box-shadow: 0 4px 18px rgba(0,0,0,.06);
+    }
+    .mx-fact i { color: #3498db; font-size: 20px; margin-top: 3px; }
+    .mx-fact strong { display: block; font-size: 13px; text-transform: uppercase; letter-spacing: .5px; opacity: .65; margin-bottom: 2px; }
+    .mx-fact span { font-size: 15px; font-weight: 700; }
+
+    /* ----------------------------------
+       Tool chips
+    ------------------------------------- */
+    .mx-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+    .mx-chip {
+      display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 30px;
+      background: #f5f5f5; font-size: 14px; font-weight: 700; color: #333;
+    }
+    .mx-chip i { color: #3498db; }
+
+    /* ----------------------------------
+       Services + process cards
+    ------------------------------------- */
+    .mx-head { text-align: center; max-width: 640px; margin: 0 auto 36px; }
+    .mx-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; list-style: none; padding: 0; margin: 0; }
+    .mx-card {
+      background: #fff; border-radius: 16px; padding: 26px 24px; box-shadow: 0 6px 24px rgba(0,0,0,.07);
+      transition: transform .3s ease, box-shadow .3s ease; height: 100%;
+    }
+    .mx-card:hover { transform: translateY(-5px); box-shadow: 0 12px 30px rgba(52,152,219,.18); }
+    .mx-card .mx-ico {
+      width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+      background: rgba(52,152,219,.12); color: #3498db; font-size: 20px; margin-bottom: 14px;
+    }
+    .mx-card h3 { font-size: 18px; margin-bottom: 8px; }
+    .mx-card p { font-size: 14.5px; line-height: 1.6; color: #555; }
+    .mx-step-no { font-size: 13px; font-weight: 700; color: #3498db; letter-spacing: 1px; margin-bottom: 8px; display: block; }
+
+    /* ----------------------------------
+       Filters (skills + projects)
+    ------------------------------------- */
+    .matrix-filter-wrapper { display: flex; justify-content: center; align-items: center; gap: 10px; margin: 25px 0 35px; flex-wrap: wrap; }
+    .matrix-control-btn {
+      padding: 10px 22px; border-radius: 30px; background-color: #f5f5f5; color: #333; font-weight: 700;
+      font-size: 13px; text-transform: uppercase; letter-spacing: .5px; border: 1px solid transparent;
+      cursor: pointer; transition: all .3s cubic-bezier(.4,0,.2,1);
+    }
+    .matrix-control-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,.1); }
+    .matrix-control-btn.active { background-color: #3498db; color: #fff; box-shadow: 0 4px 15px rgba(52,152,219,.3); }
+
+    .grid-list li[data-matrix-cat] { transition: all .5s cubic-bezier(.4,0,.2,1); transform: scale(1); opacity: 1; }
+    .grid-list li[data-matrix-cat].hidden-item {
+      overflow: hidden; position: absolute; width: 0 !important; height: 0 !important; padding: 0 !important;
+      margin: 0 !important; border: 0 !important; transform: scale(.7); opacity: 0; pointer-events: none;
+    }
+    .project-item.is-hidden { display: none; }
+
+    .mx-view-hint { font-size: 13px; opacity: .7; margin-top: 10px; }
+
+    /* ----------------------------------
+       Lightbox
+    ------------------------------------- */
+    .premium-lightbox {
+      position: fixed; inset: 0; background-color: rgba(15,15,15,.9); backdrop-filter: blur(8px); z-index: 2000;
+      display: flex; justify-content: center; align-items: center; opacity: 0; visibility: hidden; transition: all .4s ease;
+    }
+    .premium-lightbox.active { opacity: 1; visibility: visible; }
+    .lightbox-content-box {
+      position: relative; background-color: #fff; max-width: 850px; width: 90%; border-radius: 12px; overflow: hidden;
+      box-shadow: 0 10px 40px rgba(0,0,0,.5); transform: scale(.85); transition: transform .4s cubic-bezier(.175,.885,.32,1.275);
+    }
+    body.dark-theme .lightbox-content-box { background-color: #1e1e1e; }
+    .premium-lightbox.active .lightbox-content-box { transform: scale(1); }
+    .lightbox-close-trigger, .lightbox-nav {
+      position: absolute; background: rgba(0,0,0,.55); color: #fff; border: none; width: 38px; height: 38px;
+      border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center;
+      font-size: 18px; z-index: 10; transition: background .2s;
+    }
+    .lightbox-close-trigger { top: 15px; right: 15px; }
+    .lightbox-nav { top: 40%; }
+    .lightbox-nav.prev { left: 12px; }
+    .lightbox-nav.next { right: 12px; }
+    .lightbox-close-trigger:hover, .lightbox-nav:hover { background: rgba(0,0,0,.85); }
+    .lightbox-body img, .lightbox-body video { width: 100%; height: auto; max-height: 70vh; object-fit: contain; display: block; }
+    .lightbox-details { padding: 20px; }
+    .lightbox-title { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+    .lightbox-desc { font-size: 14px; color: #666; line-height: 1.5; }
+    body.dark-theme .lightbox-desc { color: #b0b0b0; }
+
+    /* ----------------------------------
+       Contact form states + footer
+    ------------------------------------- */
+    .form-status { margin-top: 10px; text-align: center; font-weight: 700; }
+    .form-status.ok { color: #1e9e57; }
+    .form-status.err { color: #d93025; }
+    .submit-btn[disabled] { opacity: .6; cursor: not-allowed; }
+
+    .mx-footer { background: #f3f6fa; padding: 34px 0; margin-top: 40px; }
+    .mx-footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; font-size: 14px; }
+    .mx-footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .mx-footer-links a:hover { color: #3498db; }
+    .mx-counter { display: flex; align-items: center; gap: 8px; opacity: .8; font-size: 13px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <div class="scroll-progress-container" aria-hidden="true">
+    <div class="scroll-progress-bar" id="progressBar"></div>
+  </div>
+
+  <header class="header" data-header>
+    <div class="container" style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
+
+      <a href="#" class="logo">
+        <img src="./assets/images/logo-dark.svg" width="64" height="24" alt="Mico Tubice home">
+      </a>
+
+      <nav class="navbar" data-navbar aria-label="Main">
+        <div class="navbar-top">
+          <a href="#" class="logo">
+            <img src="./assets/images/logo-light.svg" width="64" height="24" alt="Mico Tubice">
+          </a>
+          <button class="nav-close-btn" aria-label="close menu" data-nav-toggler>
+            <ion-icon name="close-outline" aria-hidden="true"></ion-icon>
+          </button>
+        </div>
+
+        <ul class="navbar-list">
+          <li><a href="#" class="navbar-link">Home</a></li>
+          <li><a href="#whatIDo" class="navbar-link">About</a></li>
+          <li><a href="#services" class="navbar-link">Services</a></li>
+          <li><a href="#projectscroll" class="navbar-link">Work</a></li>
+          <li><a href="#contactScroll" class="navbar-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions" style="display: flex; align-items: center; gap: 15px; margin-left: auto; margin-right: 15px;">
+        <button class="theme-toggle-btn" id="themeToggle" aria-label="Toggle dark mode">
+          <i class="fas fa-moon" id="themeIcon"></i>
+        </button>
+      </div>
+
+      <button class="nav-open-btn" aria-label="open menu" data-nav-toggler>
+        <ion-icon name="menu-outline" aria-hidden="true"></ion-icon>
+      </button>
+
+      <div class="overlay" data-nav-toggler data-overlay></div>
+    </div>
+  </header>
+
+  <main id="main">
+    <article>
+
+      <!-- ============ HERO ============ -->
+      <section class="section hero" aria-label="home">
+        <canvas id="heroCanvas" aria-hidden="true"></canvas>
+
+        <div class="container">
+          <figure class="hero-banner">
+            <img src="./assets/images/hero-banner.png" width="560" height="540" alt="Portrait of Mico Tubice" class="w-100" data-reveal="top">
+            <img src="./assets/images/hero-shape.png" width="203" height="91" alt="" class="shape" data-reveal="top" data-reveal-delay="0.25s" style="max-width: 100%; height: auto;">
+          </figure>
+
+          <div class="hero-content">
+            <div class="mx-roles" data-reveal="top">
+              <span class="mx-role">Graphic Designer</span>
+              <span class="mx-role">Web Developer</span>
+              <span class="mx-role">Video Editor</span>
+            </div>
+
+            <h1 class="h1 hero-title" data-reveal="top" data-reveal-delay="0.25s">
+              <span style="color: #3498db;" class="typing-text" id="typewriter">Hey, I'm Mico.</span>
+            </h1>
+
+            <p class="section-text hero-sub" data-reveal="top" data-reveal-delay="0.5s">
+              I design social media graphics, Amazon storefronts and product mockups, edit short-form video,
+              and build clean responsive websites &mdash; ready to support your brand from day one.
+            </p>
+
+            <div class="mx-cta-row" data-reveal="top" data-reveal-delay="0.75s">
+              <a href="#projectscroll" class="btn btn-secondary">View My Work</a>
+              <a href="mailto:micotubice@gmail.com?subject=Hiring%20inquiry%20-%20Mico%20Tubice" class="mx-btn-ghost">
+                <i class="fas fa-envelope"></i> Email Me
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ QUICK FACTS ============ -->
+      <section class="section mx-facts" aria-label="Quick facts">
+        <div class="container">
+          <div class="mx-facts-grid" data-reveal="bottom">
+            <div class="mx-fact"><i class="fas fa-map-marker-alt"></i><div><strong>Based in</strong><span>Catanduanes, Philippines</span></div></div>
+            <div class="mx-fact"><i class="fas fa-layer-group"></i><div><strong>Specialties</strong><span>Design &bull; Web &bull; Video</span></div></div>
+            <div class="mx-fact"><i class="fas fa-tools"></i><div><strong>Main tools</strong><span>Photoshop, Figma, Canva, Premiere</span></div></div>
+            <div class="mx-fact"><i class="fas fa-envelope-open-text"></i><div><strong>Reach me</strong><span><a href="mailto:micotubice@gmail.com">micotubice@gmail.com</a></span></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ ABOUT ============ -->
+      <section class="section about" id="whatIDo" aria-label="about">
+        <div class="container">
+
+          <div class="wrapper">
+            <div data-reveal="left">
+              <h2 class="h2 section-title">Experience with:</h2>
+              <div class="section-text">
+                <ul class="icon-bullets" style="list-style: none; padding-left: 0;">
+                  <li style="margin-bottom: 10px;"><i class="fas fa-check-circle"></i> <strong>Administrative Tasks:</strong> Google Workspace, Airtable, Trello, Asana</li>
+                  <li style="margin-bottom: 10px;"><i class="fas fa-paint-brush"></i> <strong>Graphic Design:</strong> Canva, Adobe Photoshop, Adobe Premiere Pro, Figma</li>
+                  <li style="margin-bottom: 10px;"><i class="fas fa-code"></i> <strong>Web Development:</strong> HTML, CSS, JavaScript, WordPress, ReactJS, Git/GitHub</li>
+                  <li style="margin-bottom: 10px;"><i class="fas fa-chart-line"></i> <strong>Data Analysis:</strong> Keepa, SellerAmp, Helium 10, Nepeto Product Research</li>
+                  <li style="margin-bottom: 10px;"><i class="fas fa-video"></i> <strong>Video Editing:</strong> CapCut Pro, Adobe Premiere Pro</li>
+                </ul>
+              </div>
+            </div>
+
+            <ul class="progress-list" data-reveal="right" style="padding-left: 0;">
+              <li class="progress-item">
+                <div class="label-wrapper"><p>Graphic Design</p><span class="span">100 %</span></div>
+                <div class="progress"><div class="progress-fill" style="width: 100%; background-color: #64B5F6"></div></div>
+              </li>
+              <li class="progress-item">
+                <div class="label-wrapper"><p>Data Analysis</p><span class="span">80 %</span></div>
+                <div class="progress"><div class="progress-fill" style="width: 80%; background-color: #FF8A65"></div></div>
+              </li>
+              <li class="progress-item">
+                <div class="label-wrapper"><p>Web Development</p><span class="span">95 %</span></div>
+                <div class="progress"><div class="progress-fill" style="width: 95%; background-color: #81C784"></div></div>
+              </li>
+              <li class="progress-item">
+                <div class="label-wrapper"><p>Programming</p><span class="span">90 %</span></div>
+                <div class="progress"><div class="progress-fill" style="width: 90%; background-color: #FFEB3B"></div></div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mx-chips" data-reveal="bottom" aria-label="Tools I use">
+            <span class="mx-chip"><i class="fas fa-image"></i> Photoshop</span>
+            <span class="mx-chip"><i class="fas fa-vector-square"></i> Figma</span>
+            <span class="mx-chip"><i class="fas fa-palette"></i> Canva</span>
+            <span class="mx-chip"><i class="fas fa-film"></i> Premiere Pro</span>
+            <span class="mx-chip"><i class="fas fa-cut"></i> CapCut Pro</span>
+            <span class="mx-chip"><i class="fab fa-html5"></i> HTML / CSS / JS</span>
+            <span class="mx-chip"><i class="fab fa-wordpress"></i> WordPress</span>
+            <span class="mx-chip"><i class="fab fa-react"></i> ReactJS</span>
+            <span class="mx-chip"><i class="fab fa-github"></i> Git / GitHub</span>
+          </div>
+
+          <div class="matrix-filter-wrapper" data-reveal="top" role="group" aria-label="Filter specialties">
+            <button class="matrix-control-btn active" data-matrix-target="*">Show All Specialties</button>
+            <button class="matrix-control-btn" data-matrix-target="design">Creative &amp; Graphics</button>
+            <button class="matrix-control-btn" data-matrix-target="dev">Web &amp; Code</button>
+            <button class="matrix-control-btn" data-matrix-target="analysis">Data &amp; Analytics</button>
+          </div>
+
+          <ul class="grid-list" id="skillsMatrixGrid" style="padding-left: 0;">
+            <li data-reveal="bottom" data-matrix-cat="design">
+              <div class="about-card">
+                <div class="card-icon"><img src="./assets/images/graphic-design.png" width="52" height="52" loading="lazy" alt=""></div>
+                <h3 class="h4 card-title">Design & Visuals</h3>
+                <p class="card-text">I create thumbnails, design T-shirt graphics, develop brochures and banners, design product labels, and craft social media graphics.</p>
+              </div>
+            </li>
+
+            <li data-reveal="bottom" data-reveal-delay="0.25s" data-matrix-cat="analysis">
+              <div class="about-card">
+                <div class="card-icon"><img src="./assets/images/analysis.png" width="52" height="52" loading="lazy" alt=""></div>
+                <h3 class="h4 card-title">Data Analysis</h3>
+                <p class="card-text">I conduct product research and track sales trends using tools like Keepa, SellerAmp, Helium 10, and Nepeto to optimize profitability and performance.</p>
+              </div>
+            </li>
+
+            <li data-reveal="bottom" data-reveal-delay="0.5s" data-matrix-cat="dev">
+              <div class="about-card">
+                <div class="card-icon"><img src="./assets/images/coding.png" width="52" height="52" loading="lazy" alt=""></div>
+                <h3 class="h4 card-title">Web Development</h3>
+                <p class="card-text">I build responsive, user-friendly websites with interactive features, focusing on performance, accessibility, and a seamless user experience across devices and browsers.</p>
+              </div>
+            </li>
+
+            <li data-reveal="bottom" data-reveal-delay="0.75s" data-matrix-cat="dev">
+              <div class="about-card">
+                <div class="card-icon"><img src="./assets/images/code.png" width="52" height="52" loading="lazy" alt=""></div>
+                <h3 class="h4 card-title">Programming</h3>
+                <p class="card-text">I develop and maintain web applications using multiple programming languages and tools, ensuring code quality, functionality, and version control for efficient project management.</p>
+              </div>
+            </li>
+          </ul>
+
+        </div>
+      </section>
+
+      <!-- ============ SERVICES ============ -->
+      <section class="section" id="services" aria-labelledby="services-label">
+        <div class="container">
+          <div class="mx-head" data-reveal="top">
+            <h2 class="h2 section-title" id="services-label">How I Can Help Your Team</h2>
+            <p class="section-text">Pick one or combine a few &mdash; these are the jobs I've already done for clients.</p>
+          </div>
+
+          <ul class="mx-grid">
+            <li data-reveal="bottom"><div class="mx-card"><div class="mx-ico"><i class="fas fa-share-alt"></i></div><h3>Social Media Graphics</h3><p>Promo posts, announcements, thumbnails and campaign visuals that follow your brand guidelines.</p></div></li>
+            <li data-reveal="bottom" data-reveal-delay="0.15s"><div class="mx-card"><div class="mx-ico"><i class="fab fa-amazon"></i></div><h3>Amazon Listings & Storefronts</h3><p>Retouched product images and clean Brand Page layouts that make listings look trustworthy.</p></div></li>
+            <li data-reveal="bottom" data-reveal-delay="0.3s"><div class="mx-card"><div class="mx-ico"><i class="fas fa-box-open"></i></div><h3>Packaging & Mockups</h3><p>Product labels and realistic mockups in Photoshop and Canva so clients see the design on real items.</p></div></li>
+            <li data-reveal="bottom"><div class="mx-card"><div class="mx-ico"><i class="fas fa-video"></i></div><h3>Video Editing</h3><p>Show reels and ads with clean cuts and branded text, edited in CapCut Pro and Premiere Pro.</p></div></li>
+            <li data-reveal="bottom" data-reveal-delay="0.15s"><div class="mx-card"><div class="mx-ico"><i class="fas fa-pen-ruler"></i></div><h3>UI Design in Figma</h3><p>User-friendly layouts and consistent components, from wireframe to polished screens.</p></div></li>
+            <li data-reveal="bottom" data-reveal-delay="0.3s"><div class="mx-card"><div class="mx-ico"><i class="fas fa-laptop-code"></i></div><h3>Websites (WordPress / React)</h3><p>Fast, responsive, SSL-secured websites built front to back.</p></div></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============ PROJECTS ============ -->
+      <section class="section project" id="projectscroll" aria-labelledby="project-label">
+        <div class="container">
+
+          <div class="title-wrapper" data-reveal="top">
+            <div>
+              <h2 class="h2 section-title" id="project-label">Selected Work</h2>
+              <p class="section-text">Real projects for real clients. Tap Quick View on any card to see it larger.</p>
+            </div>
+            <a href="#contactScroll" class="btn btn-secondary">Hire Me</a>
+          </div>
+
+          <div class="matrix-filter-wrapper" role="group" aria-label="Filter projects" id="projectFilters">
+            <button class="matrix-control-btn active" data-project-filter="all">All Work</button>
+            <button class="matrix-control-btn" data-project-filter="graphic">Graphic Design</button>
+            <button class="matrix-control-btn" data-project-filter="amazon">Amazon</button>
+            <button class="matrix-control-btn" data-project-filter="web">Web &amp; UI</button>
+            <button class="matrix-control-btn" data-project-filter="video">Video</button>
+          </div>
+
+          <ul class="grid-list" id="projectGrid" style="padding-left: 0;">
+
+            <li class="project-item" data-cat="web">
+              <div class="project-card project-card-1" style="background-color: #f8f5fb;">
+                <figure class="card-banner" data-reveal="right" style="width: 100%; max-width: 100%;">
+                  <img src="./assets/images/project-1.png" width="650" height="370" loading="lazy" alt="Responsive WordPress and React website mockup" class="w-100" style="width: 100%; height: auto; display: block;">
+                </figure>
+                <div class="card-content" data-reveal="left">
+                  <p class="card-tag" style="color: #a07cc5">Web Development - WordPress</p>
+                  <h3 class="h3 card-title">Crafting Websites to Perform and Impress</h3>
+                  <p class="card-text">I create smooth, functional websites from front to back. Fast, secure with SSL, and powered by React and PHP for top performance.</p>
+                  <button class="btn btn-secondary quickview-trigger"
+                          data-qv-type="image" data-qv-src="./assets/images/project-1.png"
+                          data-qv-title="Web Development Showcase"
+                          data-qv-desc="Fully designed and built responsive websites using ReactJS, WordPress, and custom layout systems that work smoothly across all devices.">
+                    Quick View
+                  </button>
+                </div>
+              </div>
+            </li>
+
+            <li class="project-item" data-cat="graphic">
+              <div class="project-card project-card-2" style="background-color: #f1f5fd;">
+                <div class="card-content" data-reveal="right">
+                  <p class="card-tag" style="color: #3f78e0">Graphic Design</p>
+                  <h3 class="h3 card-title">Creative visuals that speak.</h3>
+                  <p class="card-text">I create clean, bold designs that catch attention and leave an impact. From branding to social content, I keep things simple, modern, and visually strong.</p>
+                  <button class="btn btn-secondary quickview-trigger"
+                          data-qv-type="image" data-qv-src="./assets/images/project-2.png"
+                          data-qv-title="Creative Visual Branding Assets"
+                          data-qv-desc="Complete branding portfolio work using strong typography, clean modern layouts, and ready-to-use digital design templates.">
+                    Quick View
+                  </button>
+                </div>
+                <figure class="card-banner" data-reveal="left" style="width: 100%; max-width: 100%;">
+                  <img src="./assets/images/project-2.png" width="600" height="367" loading="lazy" alt="Branding and social graphic designs" class="w-100" style="width: 100%; height: auto; display: block;">
+                </figure>
+              </div>
+            </li>
+
+            <li class="project-item" data-cat="graphic">
+              <div class="project-card project-card-3" style="background-color: #f4ebfa;">
+                <div class="card-content" data-reveal="left">
+                  <p class="card-tag" style="color: #9b59b6;">Graphic Design</p>
+                  <h3 class="h3 card-title">Defi Snacks Graphics Showcase</h3>
+                  <p class="card-text">Created social media marketing creatives, product announcements, and promotional campaign visuals for Defi Snacks following brand guidelines.</p>
+                  <button class="btn btn-secondary quickview-trigger"
+                          data-qv-type="image" data-qv-src="./defi/thumbnail.png"
+                          data-qv-title="Defi Snacks Design Matrix"
+                          data-qv-desc="Official marketing materials and layout designs used for product launches, promotions, and brand updates">
+                    Quick View
+                  </button>
+                </div>
+                <figure class="card-banner" data-reveal="right" style="width: 100%; max-width: 100%;">
+                  <img src="./defi/thumbnail.png" width="600" height="367" loading="lazy" alt="Defi Snacks social media graphics" class="w-100" style="width: 100%; height: auto; display: block;">
+                </figure>
+              </div>
+            </li>
+
+            <li class="project-item" data-cat="amazon">
+              <div class="project-card project-card-5" style="background-color: #f5faf7">
+                <div class="card-content" data-reveal="left">
+                  <p class="card-tag" style="color: #7cb798">Amazon Product Image Editing</p>
+                  <h3 class="h3 card-title">Product Showcase Mockup</h3>
+                  <p class="card-text">Created product page mockups by editing images to enhance visual appeal. Used Photoshop to ensure clear, high-quality visuals optimized for Amazon listings.</p>
+                  <button class="btn btn-secondary quickview-trigger"
+                          data-qv-type="image" data-qv-src="./assets/images/WP-PROJECTS copy.png"
+                          data-qv-title="Product Retouching & Mockups"
+                          data-qv-desc="Advanced manipulation vectors, shadow generation workflows, and technical composition layouts designed for enhanced conversion rates.">
+                    Quick View
+                  </button>
+                </div>
+                <figure class="card-banner" data-reveal="right" style="width: 100%; max-width: 100%;">
+                  <img src="./assets/images/WP-PROJECTS copy.png" width="600" height="367" loading="lazy" alt="Retouched Amazon product images" class="w-100" style="width: 100%; height: auto; display: block;">
+                </figure>
+              </div>
+            </li>
+
+            <li class="project-item" data-cat="amazon">
+              <div class="project-card project-card-4" style="background-color: #fcf4f6">
+                <div class="card-content" data-reveal="left">
+                  <p class="card-tag" style="color: #d16b86">Amazon Brand Page Design &ndash; <i>Rungne</i></p>
+                  <h3 class="h3 card-title">Storefront Design</h3>
+                  <p class="card-text">Designed the Amazon Brand Page for Rungne, aligning it with the brand's identity and aesthetics. Focused on creating a clean, visually engaging storefront.</p>
+                  <button class="btn btn-secondary quickview-trigger"
+                          data-qv-type="image" data-qv-src="./assets/images/AMAZON STOREFRONT1.png"
+                          data-qv-title="Rungne E-Commerce Storefront Architecture"
+                          data-qv-desc="Modular brand page execution structuring grid properties, product banners, and user navigation blocks for optimal UX.">
+                    Quick View
+                  </button>
+                </div>
+                <figure class="card-banner" data-reveal="right" style="width: 100%; max-width: 100%;">
+                  <img src="./assets/images/AMAZON STOREFRONT1.png" width="620" height="370" loading="lazy" alt="Rungne Amazon Brand Page storefront" class="w-100" style="width: 100%; height: auto; display: block;">
+                </figure>
+              </div>
+            </li>
+
+            <li class="project-item" data-cat="web">
+              <div class="project-card project-card-6" style="background-color: #f1f5fd">
+                <div class="card-content" data-reveal="right">
+                  <p class="card-tag" style="color: #3f78e0">Figma - Web Design</p>
+                  <h3 class="h3 card-title">Deer Designer - Web UI Design Test</h3>
+                  <p class="card-text">Designed a UI test project for Deer Designer with a focus on user-friendly layouts and consistency in Figma.</p>
+                  <button class="btn btn-secondary quickview-trigger"
+                          data-qv-type="image" data-qv-src="./assets/images/Mico Tubice - Deer Designer - Web UI Design TestUI.png"
+                          data-qv-title="Deer Designer UI Matrix Layout"
+                          data-qv-desc="High fidelity UI system frames developed from wireframes into final production landing screens inside Figma components.">
+                    Quick View
+                  </button>
+                </div>
+                <figure class="card-banner" data-reveal="right" style="width: 100%; max-width: 100%;">
+                  <img src="./assets/images/Mico Tubice - Deer Designer - Web UI Design TestUI.png" width="620" height="370" loading="lazy" alt="Deer Designer web UI design in Figma" class="w-100" style="width: 100%; height: auto; display: block;">
+                </figure>
+              </div>
+            </li>
+
+            <li class="project-item" data-cat="video">
+              <div class="project-card project-card-5" style="background-color: #f5faf7">
+                <div class="card-content" data-reveal="left">
+                  <p class="card-tag" style="color: #7cb798">Video Editing</p>
+                  <h3 class="h3 card-title">Barangaroo - HouseBar Show reel</h3>
+                  <p class="card-text">Video reel ad for Barangaroo House Bar by cutting and trimming clips to make it engaging using CapCut Pro and Adobe Premiere Pro.</p>
+                  <button class="btn btn-secondary quickview-trigger"
+                          data-qv-type="video" data-qv-src="./assets/images/BARANGAROO - HOUSE BAR SHOWREEL.mp4"
+                          data-qv-title="Barangaroo HouseBar Commercial Ad Reel"
+                          data-qv-desc="Full production sound balancing, fast clip transitions, framing corrections, and brand typography implementation overlay loops.">
+                    Quick View
+                  </button>
+                </div>
+                <figure class="card-banner" data-reveal="right" style="width: 100%; max-width: 100%;">
+                  <video width="600" height="367" controls preload="metadata" playsinline style="width: 100%; height: auto; display: block; max-width: 100%;">
+                    <source src="./assets/images/BARANGAROO - HOUSE BAR SHOWREEL.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                  </video>
+                </figure>
+              </div>
+            </li>
+
+            <li class="project-item" data-cat="graphic">
+              <div class="project-card project-card-5" style="background-color: #fff6f8;">
+                <div class="card-content" data-reveal="left">
+                  <p class="card-tag" style="color: #d94f70;">Product Mockups</p>
+                  <h3 class="h3 card-title">Packaging & Product Display Showcase</h3>
+                  <p class="card-text">I made them using Photoshop and Canva to show how the design looks on real items.</p>
+                  <button class="btn btn-secondary quickview-trigger"
+                          data-qv-type="image" data-qv-src="./assets/images/mockup.png"
+                          data-qv-title="Packaging Systems & Mockup Rendering"
+                          data-qv-desc="Advanced light alignment textures, wrapped smart object layer executions, and clean visual configurations for real-world print ready asset items.">
+                    Quick View
+                  </button>
+                </div>
+                <figure class="card-banner" data-reveal="right" style="width: 100%; max-width: 100%;">
+                  <img src="./assets/images/mockup.png" width="620" height="370" loading="lazy" alt="Packaging and product mockups" class="w-100" style="width: 100%; height: auto; display: block;">
+                </figure>
+              </div>
+            </li>
+
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============ PROCESS ============ -->
+      <section class="section" id="process" aria-labelledby="process-label">
+        <div class="container">
+          <div class="mx-head" data-reveal="top">
+            <h2 class="h2 section-title" id="process-label">Easy to Work With</h2>
+            <p class="section-text">Clear communication and no surprises.</p>
+          </div>
+          <ul class="mx-grid">
+            <li data-reveal="bottom"><div class="mx-card"><span class="mx-step-no">01</span><h3>Share the brief</h3><p>Send your goals, brand guidelines and references. I'll confirm scope and ask questions early.</p></div></li>
+            <li data-reveal="bottom" data-reveal-delay="0.15s"><div class="mx-card"><span class="mx-step-no">02</span><h3>First draft</h3><p>You get a first version to react to, so we can fix direction before polishing.</p></div></li>
+            <li data-reveal="bottom" data-reveal-delay="0.3s"><div class="mx-card"><span class="mx-step-no">03</span><h3>Revise & deliver</h3><p>I refine from your feedback and deliver organized, ready-to-use files.</p></div></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============ CONTACT ============ -->
+      <section class="section contact" id="contactScroll" aria-label="contact">
+        <div class="container">
+          <div class="contact-card">
+            <div class="contact-content" data-reveal="left">
+              <div class="card-icon">
+                <img src="./assets/images/icon-5.png" width="44" height="44" loading="lazy" alt="">
+              </div>
+              <h2 class="h2 section-title">Let's Chat!</h2>
+              <p class="section-text">
+                Have a project or an open role? Send me a message and tell me what you need. I'm open to work opportunities that match my skills and interests.
+              </p>
+              <br><br>
+              <p class="contact-details" style="display: flex; flex-direction: column; gap: 15px;">
+                <span class="email" style="display: flex; align-items: center; gap: 10px; word-break: break-all;">
+                  <i class="fas fa-envelope icon"></i>
+                  <a href="mailto:micotubice@gmail.com">micotubice@gmail.com</a>
+                </span>
+                <span class="phone" style="display: flex; align-items: center; gap: 10px;">
+                  <i class="fas fa-phone-alt icon"></i>
+                  <a href="tel:+639706340680">+63 970 634 0680</a>
+                </span>
+                <span class="address" style="display: flex; align-items: center; gap: 10px;">
+                  <i class="fas fa-map-marker-alt icon"></i>
+                  Virac, Catanduanes, Philippines
+                </span>
+              </p>
+            </div>
+
+            <form id="contactForm" action="https://formspree.io/f/xpwzzaaz" method="post" class="contact-form" style="width: 100%; box-sizing: border-box;" novalidate>
+              <div class="form-group" style="margin-bottom: 15px; width: 100%;">
+                <label for="name" style="display: block; margin-bottom: 5px;">Your Name</label>
+                <input type="text" id="name" name="name" class="form-input" autocomplete="name" style="width: 100%; box-sizing: border-box; padding: 10px;">
+              </div>
+
+              <div class="form-group" style="margin-bottom: 15px; width: 100%;">
+                <label for="email" style="display: block; margin-bottom: 5px;">Your Email</label>
+                <input type="email" id="email" name="email" class="form-input" autocomplete="email" style="width: 100%; box-sizing: border-box; padding: 10px;" required>
+                <span class="error-message hidden" id="emailError" style="color: red; font-size: 12px;">Please enter a valid email.</span>
+              </div>
+
+              <div class="form-group" style="margin-bottom: 15px; width: 100%;">
+                <label for="message" style="display: block; margin-bottom: 5px;">Your Message</label>
+                <textarea id="message" name="message" rows="5" class="form-textarea" style="width: 100%; box-sizing: border-box; padding: 10px; resize: vertical;" required></textarea>
+                <span class="error-message hidden" id="messageError" style="color: red; font-size: 12px;">Please enter your message.</span>
+              </div>
+
+              <button type="submit" class="submit-btn" id="submitBtn" style="width: 100%; padding: 12px;">Send Message</button>
+              <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+  <footer class="mx-footer">
+    <div class="container mx-footer-inner">
+      <span>&copy; <span id="year">2026</span> Mico Tubice. All rights reserved.</span>
+      <nav class="mx-footer-links" aria-label="Footer">
+        <a href="#whatIDo">About</a>
+        <a href="#services">Services</a>
+        <a href="#projectscroll">Work</a>
+        <a href="#contactScroll">Contact</a>
+      </nav>
+      <div class="mx-counter">
+        Visitors:
+        <a href="https://www.hitwebcounter.com" target="_blank" rel="noopener">
+          <img src="https://hitwebcounter.com/counter/counter.php?page=20925454&style=0007&nbdigits=4&type=ip&initCount=0" title="Counter Widget" alt="Visitor counter" style="height: 20px; width: auto;" />
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="premium-lightbox" id="premiumLightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" aria-hidden="true">
+    <div class="lightbox-content-box">
+      <button class="lightbox-close-trigger" id="lightboxClose" aria-label="Close preview">&times;</button>
+      <button class="lightbox-nav prev" id="lightboxPrev" aria-label="Previous project"><i class="fas fa-chevron-left"></i></button>
+      <button class="lightbox-nav next" id="lightboxNext" aria-label="Next project"><i class="fas fa-chevron-right"></i></button>
+      <div class="lightbox-body" id="lightboxBody"></div>
+      <div class="lightbox-details">
+        <h4 class="lightbox-title" id="lightboxTitle">Project Title</h4>
+        <p class="lightbox-desc" id="lightboxDesc"></p>
+      </div>
+    </div>
+  </div>
+
+  <button class="back-to-top" id="backToTopBtn" aria-label="Back to top">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <script>
+    (function () {
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* ---------- Footer year ---------- */
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      /* ---------- Theme (saved choice, else system preference) ---------- */
+      const themeToggleBtn = document.getElementById('themeToggle');
+      const themeIcon = document.getElementById('themeIcon');
+      let saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (saved === null && prefersDark)) {
+        document.body.classList.add('dark-theme');
+        themeIcon.classList.replace('fa-moon', 'fa-sun');
+      }
+      themeToggleBtn.addEventListener('click', () => {
+        const dark = document.body.classList.toggle('dark-theme');
+        themeIcon.classList.toggle('fa-sun', dark);
+        themeIcon.classList.toggle('fa-moon', !dark);
+        try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+      });
+
+      /* ---------- Back to top + scroll progress ---------- */
+      const backToTopBtn = document.getElementById('backToTopBtn');
+      const progressBar = document.getElementById('progressBar');
+      window.addEventListener('scroll', () => {
+        backToTopBtn.classList.toggle('active', window.scrollY > 300);
+        const h = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        progressBar.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+      }, { passive: true });
+      backToTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }));
+
+      /* ---------- Typewriter ---------- */
+      const phrases = ["Hey, I'm Mico.", "I'm a Graphic Designer.", "I'm a Web Developer.", "I'm a Video Editor."];
+      const typewriterEl = document.getElementById('typewriter');
+      if (!reduceMotion) {
+        let p = 0, c = 0, del = false;
+        (function type() {
+          const cur = phrases[p];
+          c += del ? -1 : 1;
+          typewriterEl.textContent = cur.substring(0, c);
+          let speed = del ? 50 : 100;
+          if (!del && c === cur.length) { speed = 2000; del = true; }
+          else if (del && c === 0) { del = false; p = (p + 1) % phrases.length; speed = 500; }
+          setTimeout(type, speed);
+        })();
+      }
+
+      /* ---------- Hero particles (paused when off-screen) ---------- */
+      const canvas = document.getElementById('heroCanvas');
+      const ctx = canvas.getContext('2d');
+      let particles = [], heroVisible = true;
+
+      function sizeCanvas() {
+        canvas.width = canvas.parentElement.offsetWidth;
+        canvas.height = canvas.parentElement.offsetHeight;
+      }
+      class Particle {
+        constructor() {
+          this.x = Math.random() * canvas.width; this.y = Math.random() * canvas.height;
+          this.size = Math.random() * 2 + 1;
+          this.sx = Math.random() * 0.6 - 0.3; this.sy = Math.random() * 0.6 - 0.3;
+        }
+        step() {
+          this.x += this.sx; this.y += this.sy;
+          if (this.x > canvas.width || this.x < 0) this.sx *= -1;
+          if (this.y > canvas.height || this.y < 0) this.sy *= -1;
+        }
+        draw(dark) {
+          ctx.fillStyle = dark ? 'rgba(52,152,219,0.25)' : 'rgba(52,152,219,0.15)';
+          ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+      function initParticles() {
+        sizeCanvas();
+        const n = Math.min(80, Math.floor((canvas.width * canvas.height) / 9000));
+        particles = Array.from({ length: n }, () => new Particle());
+      }
+      function animate() {
+        if (heroVisible) {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          const dark = document.body.classList.contains('dark-theme');
+          particles.forEach(p => { p.step(); p.draw(dark); });
+        }
+        requestAnimationFrame(animate);
+      }
+      if (!reduceMotion) {
+        initParticles();
+        window.addEventListener('resize', initParticles);
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(es => { heroVisible = es[0].isIntersecting; }).observe(canvas.parentElement);
+        }
+        animate();
+      }
+
+      /* ---------- Skills filter ---------- */
+      const skillBtns = document.querySelectorAll('.matrix-control-btn[data-matrix-target]');
+      const skillItems = document.querySelectorAll('#skillsMatrixGrid li[data-matrix-cat]');
+      skillBtns.forEach(btn => btn.addEventListener('click', () => {
+        skillBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.matrixTarget;
+        skillItems.forEach(i => i.classList.toggle('hidden-item', !(f === '*' || i.dataset.matrixCat === f)));
+      }));
+
+      /* ---------- Project filter ---------- */
+      const projBtns = document.querySelectorAll('[data-project-filter]');
+      const projItems = document.querySelectorAll('#projectGrid .project-item');
+      projBtns.forEach(btn => btn.addEventListener('click', () => {
+        projBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.projectFilter;
+        projItems.forEach(i => i.classList.toggle('is-hidden', !(f === 'all' || i.dataset.cat === f)));
+      }));
+
+      /* ---------- Lightbox with prev / next + keyboard ---------- */
+      const modal = document.getElementById('premiumLightbox');
+      const body = document.getElementById('lightboxBody');
+      const titleEl = document.getElementById('lightboxTitle');
+      const descEl = document.getElementById('lightboxDesc');
+      const closeBtn = document.getElementById('lightboxClose');
+      const triggers = Array.from(document.querySelectorAll('.quickview-trigger'));
+      let current = -1, lastFocus = null;
+
+      function visibleTriggers() {
+        return triggers.filter(t => !t.closest('.project-item').classList.contains('is-hidden'));
+      }
+      function render(t) {
+        body.innerHTML = '';
+        const type = t.dataset.qvType, src = t.dataset.qvSrc;
+        if (type === 'video') {
+          const v = document.createElement('video');
+          v.src = src; v.controls = true; v.autoplay = true; v.playsInline = true;
+          body.appendChild(v);
+        } else {
+          const img = document.createElement('img');
+          img.src = src; img.alt = t.dataset.qvTitle;
+          body.appendChild(img);
+        }
+        titleEl.textContent = t.dataset.qvTitle;
+        descEl.textContent = t.dataset.qvDesc;
+      }
+      function openAt(t) {
+        lastFocus = document.activeElement;
+        render(t);
+        modal.classList.add('active');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        closeBtn.focus();
+      }
+      function closeLightbox() {
+        modal.classList.remove('active');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        const v = body.querySelector('video'); if (v) v.pause();
+        body.innerHTML = '';
+        if (lastFocus) lastFocus.focus();
+      }
+      function step(dir) {
+        const list = visibleTriggers();
+        const idx = list.indexOf(triggers[current]);
+        const next = list[(idx + dir + list.length) % list.length];
+        current = triggers.indexOf(next);
+        render(next);
+      }
+      triggers.forEach((t, i) => t.addEventListener('click', e => { e.preventDefault(); current = i; openAt(t); }));
+      closeBtn.addEventListener('click', closeLightbox);
+      document.getElementById('lightboxPrev').addEventListener('click', () => step(-1));
+      document.getElementById('lightboxNext').addEventListener('click', () => step(1));
+      modal.addEventListener('click', e => { if (e.target === modal) closeLightbox(); });
+      window.addEventListener('keydown', e => {
+        if (!modal.classList.contains('active')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') step(-1);
+        if (e.key === 'ArrowRight') step(1);
+      });
+
+      /* ---------- Contact form (sends without leaving the page) ---------- */
+      const form = document.getElementById('contactForm');
+      const status = document.getElementById('formStatus');
+      const submitBtn = document.getElementById('submitBtn');
+      form.addEventListener('submit', async e => {
+        e.preventDefault();
+        status.textContent = ''; status.className = 'form-status';
+        const emailEl = document.getElementById('email');
+        const msgEl = document.getElementById('message');
+        const emailOk = emailEl.checkValidity() && emailEl.value.trim() !== '';
+        const msgOk = msgEl.value.trim() !== '';
+        document.getElementById('emailError').classList.toggle('hidden', emailOk);
+        document.getElementById('messageError').classList.toggle('hidden', msgOk);
+        if (!emailOk || !msgOk) return;
+
+        submitBtn.disabled = true; submitBtn.textContent = 'Sending...';
+        try {
+          const res = await fetch(form.action, {
+            method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' }
+          });
+          if (!res.ok) throw new Error('Request failed');
+          form.reset();
+          status.textContent = 'Thanks! Your message was sent. I will get back to you soon.';
+          status.classList.add('ok');
+        } catch (err) {
+          status.textContent = 'Something went wrong. Please email me directly at micotubice@gmail.com.';
+          status.classList.add('err');
+        } finally {
+          submitBtn.disabled = false; submitBtn.textContent = 'Send Message';
+        }
+      });
+    })();
+  </script>
+
+  <script src="./assets/js/script.js"></script>
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
+</body>
+
+</html>

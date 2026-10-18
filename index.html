@@ -7,14 +7,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>Hi I'm Mico!</title>
-  <meta name="description" content="Hi, I'm Mico! A skilled Data Entry Specialist and Visual Designer with expertise in HTML, CSS, and Photoshop.">
+  <meta name="description" content="Mico Tubice — WordPress website builder, graphic designer and virtual assistant based in the Philippines. 250+ projects. Available for full-time, part-time and project work.">
+  <meta property="og:title" content="Mico Tubice | WordPress Builder · Graphic Designer · VA">
+  <meta property="og:description" content="Websites, graphics and admin support — one reliable remote teammate. See my work and hire me.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#3498db">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Mico Tubice","jobTitle":"WordPress Developer, Graphic Designer & Virtual Assistant","email":"mailto:micotubice@gmail.com","telephone":"+639706340680","address":{"@type":"PostalAddress","addressLocality":"Virac","addressRegion":"Catanduanes","addressCountry":"PH"}}</script>
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <link rel="shortcut icon" href="./favicon.svg" type="image/svg+xml">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght=500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="./assets/css/style.css">
 
@@ -285,12 +290,69 @@
     body.dark-theme .lightbox-desc {
       color: #b0b0b0;
     }
+
+    /* ===== WOW LAYER ===== */
+    :root{--line:rgba(0,0,0,.09);--surf:#fff;--soft:#f4f8fd;--mut:#5b6572}
+    body.dark-theme{--line:rgba(255,255,255,.12);--surf:#1e1e1e;--soft:#171c22;--mut:#a9b2bd}
+    html{scroll-behavior:smooth}
+    .cursor-glow{position:fixed;width:420px;height:420px;border-radius:50%;pointer-events:none;z-index:0;left:0;top:0;
+      background:radial-gradient(circle,rgba(52,152,219,.14),transparent 65%);transform:translate(-50%,-50%);transition:opacity .3s}
+    @media(hover:none){.cursor-glow{display:none}}
+    .avail{display:inline-flex;gap:8px;align-items:center;padding:6px 14px;border-radius:30px;background:rgba(46,204,113,.13);
+      color:#1e9e57;font-weight:700;font-size:13px;margin-bottom:16px}
+    .avail i{width:8px;height:8px;border-radius:50%;background:#2ecc71;animation:pulse 1.8s infinite}
+    @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(46,204,113,.6)}70%,100%{box-shadow:0 0 0 10px rgba(46,204,113,0)}}
+    .hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+    .btn-ghost{display:inline-block;padding:12px 26px;border-radius:30px;font-weight:700;border:2px solid #3498db;color:#3498db;transition:.3s}
+    .btn-ghost:hover{background:#3498db;color:#fff;transform:translateY(-2px)}
+    .stats{display:flex;gap:30px;flex-wrap:wrap;margin-top:30px}
+    .stat b{display:block;font-size:32px;line-height:1.1;background:linear-gradient(90deg,#3498db,#9b59b6);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .stat span{font-size:13px;color:var(--mut)}
+    .marquee{overflow:hidden;border-block:1px solid var(--line);padding:16px 0;background:var(--soft)}
+    .marquee-track{display:flex;gap:44px;width:max-content;animation:marq 38s linear infinite}
+    .marquee:hover .marquee-track{animation-play-state:paused}
+    .marquee-track span{font-weight:800;font-size:15px;color:var(--mut);white-space:nowrap}
+    .marquee-track span::before{content:"✦";color:#3498db;margin-right:10px}
+    @keyframes marq{to{transform:translateX(-50%)}}
+    .wow-sec{padding:70px 0;position:relative;z-index:1}
+    .wow-sec .container{max-width:1100px;margin:auto;padding:0 20px}
+    .wow-head{text-align:center;margin-bottom:28px}
+    .wow-head h2{font-size:clamp(26px,4vw,38px);margin-bottom:8px}
+    .wow-head p{color:var(--mut)}
+    .role-tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:28px}
+    .role-btn{padding:11px 22px;border-radius:30px;border:1px solid var(--line);background:var(--surf);color:inherit;font-weight:700;cursor:pointer;transition:.3s}
+    .role-btn.active{background:#3498db;color:#fff;box-shadow:0 6px 18px rgba(52,152,219,.35)}
+    .role-panel{display:none;grid-template-columns:1.1fr .9fr;gap:26px;background:var(--surf);border:1px solid var(--line);border-radius:20px;padding:30px;box-shadow:0 12px 40px rgba(0,0,0,.07)}
+    .role-panel.active{display:grid;animation:rise .5s ease}
+    @keyframes rise{from{opacity:0;transform:translateY(14px)}}
+    .role-panel h3{font-size:24px;margin-bottom:8px}
+    .role-panel p{color:var(--mut);margin-bottom:14px}
+    .checks{list-style:none;padding:0;display:grid;gap:9px}
+    .checks li::before{content:"✓";color:#2ecc71;font-weight:800;margin-right:10px}
+    .proof{background:var(--soft);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:14px;justify-content:center}
+    .chips{display:flex;flex-wrap:wrap;gap:8px}
+    .chips em{font-style:normal;font-size:12px;font-weight:700;padding:5px 12px;border-radius:20px;background:rgba(52,152,219,.12);color:#3498db}
+    .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+    .step{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:22px;transition:.3s}
+    .step:hover{transform:translateY(-6px);border-color:#3498db}
+    .step b{font-size:34px;color:rgba(52,152,219,.35);font-weight:800}
+    .step h4{margin:4px 0 6px}.step p{font-size:14px;color:var(--mut)}
+    .project-card,.about-card{transition:box-shadow .3s;will-change:transform}
+    .project-card:hover{box-shadow:0 20px 50px rgba(52,152,219,.18)}
+    .hire-fab{position:fixed;left:20px;bottom:24px;z-index:999;background:linear-gradient(90deg,#3498db,#9b59b6);color:#fff;padding:13px 22px;border-radius:40px;
+      font-weight:800;box-shadow:0 10px 28px rgba(52,152,219,.45);transform:translateY(90px);opacity:0;transition:.4s}
+    .hire-fab.show{transform:none;opacity:1}
+    .hire-fab:hover{filter:brightness(1.1)}
+    .form-group select{width:100%;padding:10px;box-sizing:border-box;border-radius:8px}
+    @media(max-width:760px){.role-panel.active{grid-template-columns:1fr;padding:22px}}
+    @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
   </style>
 </head>
 
 <body>
 
   <!-- Injected Scroll Progress Track -->
+  <div class="cursor-glow" id="cursorGlow"></div>
   <div class="scroll-progress-container">
     <div class="scroll-progress-bar" id="progressBar"></div>
   </div>
@@ -314,6 +376,7 @@
 
         <ul class="navbar-list">
           <li><a href="#" class="navbar-link">Home</a></li>
+          <li><a href="#hire" class="navbar-link">Hire Me</a></li>
           <li><a href="#whatIDo" class="navbar-link">About</a></li>
           <li><a href="#projectscroll" class="navbar-link">Projects</a></li>
           <li><a href="#contactScroll" class="navbar-link">Contact</a></li>
@@ -355,6 +418,7 @@
           </figure>
 
           <div class="hero-content">
+            <span class="avail" data-reveal="top"><i></i> Available for hire · Remote · PH (UTC+8)</span>
             <h1 class="h1 hero-title" data-reveal="top" data-reveal-delay="0.5s">
               <span style="color: #3498db;" class="typing-text" id="typewriter">Hey, I'm Mico</span>
             </h1>
@@ -362,8 +426,54 @@
               ready to create, support, and take on new opportunities.
             </p>
             <div class="btn-wrapper" data-reveal="top" data-reveal-delay="1s">
-              <a href="#contactScroll" class="btn btn-secondary">Let’s Chat!</a>
+              <div class="hero-cta"><a href="#contactScroll" class="btn btn-secondary">Hire Me</a><a href="#projectscroll" class="btn-ghost">View My Work</a></div>
             </div>
+            <div class="stats" data-reveal="top" data-reveal-delay="1.2s">
+              <div class="stat"><b data-count="250" data-suffix="+">0</b><span>Projects delivered</span></div>
+              <div class="stat"><b data-count="19" data-suffix="+">0</b><span>Tools mastered</span></div>
+              <div class="stat"><b data-count="3" data-suffix="-in-1">0</b><span>Web · Design · Admin</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <div class="marquee" aria-label="Tools I use"><div class="marquee-track"><span>WordPress</span><span>Figma</span><span>Photoshop</span><span>Canva</span><span>Premiere Pro</span><span>CapCut Pro</span><span>HTML & CSS</span><span>JavaScript</span><span>ReactJS</span><span>Git/GitHub</span><span>Google Workspace</span><span>Airtable</span><span>Trello</span><span>Asana</span><span>Helium 10</span><span>Keepa</span><span>SellerAmp</span><span>WordPress</span><span>Figma</span><span>Photoshop</span><span>Canva</span><span>Premiere Pro</span><span>CapCut Pro</span><span>HTML & CSS</span><span>JavaScript</span><span>ReactJS</span><span>Git/GitHub</span><span>Google Workspace</span><span>Airtable</span><span>Trello</span><span>Asana</span><span>Helium 10</span><span>Keepa</span><span>SellerAmp</span></div></div>
+
+      <section class="wow-sec" id="hire" aria-label="hire me">
+        <div class="container">
+          <div class="wow-head"><h2 class="h2">What are you hiring for?</h2><p>Pick a role — see exactly what you get.</p></div>
+          <div class="role-tabs">
+            <button class="role-btn active" data-role="wp">WordPress / Website Builder</button>
+            <button class="role-btn" data-role="gd">Graphic Designer</button>
+            <button class="role-btn" data-role="va">Virtual Assistant</button>
+          </div>
+
+          <div class="role-panel active" id="role-wp">
+            <div><h3>Websites that look sharp and run fast</h3>
+              <p>From WordPress builds to custom HTML/CSS/JS and React — I deliver clean, responsive sites you can actually manage.</p>
+              <ul class="checks"><li>Mobile-first, responsive layouts</li><li>WordPress setup with SSL, speed and security in mind</li><li>Custom HTML, CSS, JavaScript and ReactJS features</li><li>Git/GitHub version control for tidy handoffs</li></ul></div>
+            <div class="proof"><div class="chips"><em>WordPress</em><em>HTML</em><em>CSS</em><em>JavaScript</em><em>React</em><em>Git</em></div>
+              <a class="btn btn-secondary" href="#projectscroll">See website work</a>
+              <a class="btn-ghost" style="text-align:center" href="mailto:micotubice@gmail.com?subject=WordPress%20Website%20Project">Email me about a website</a></div>
+          </div>
+
+          <div class="role-panel" id="role-gd">
+            <div><h3>Bold, clean visuals that get noticed</h3>
+              <p>Brand-consistent graphics for social, print and e-commerce — modern, simple and visually strong.</p>
+              <ul class="checks"><li>Thumbnails, social media graphics and banners</li><li>T-shirt graphics, brochures and product labels</li><li>Amazon storefronts and product image editing</li><li>Realistic product and packaging mockups</li></ul></div>
+            <div class="proof"><div class="chips"><em>Photoshop</em><em>Canva</em><em>Figma</em><em>Premiere Pro</em><em>CapCut</em></div>
+              <a class="btn btn-secondary" href="#projectscroll">See design work</a>
+              <a class="btn-ghost" style="text-align:center" href="mailto:micotubice@gmail.com?subject=Graphic%20Design%20Project">Email me about a design</a></div>
+          </div>
+
+          <div class="role-panel" id="role-va">
+            <div><h3>An organized, data-driven remote teammate</h3>
+              <p>Admin support plus e-commerce research, so your day-to-day runs smoothly while you focus on growth.</p>
+              <ul class="checks"><li>Google Workspace, Airtable, Trello and Asana workflows</li><li>Product research and sales-trend tracking</li><li>Amazon listing image and brand page support</li><li>Short-form video editing for ads and reels</li></ul></div>
+            <div class="proof"><div class="chips"><em>Google Workspace</em><em>Airtable</em><em>Helium 10</em><em>Keepa</em><em>SellerAmp</em></div>
+              <a class="btn btn-secondary" href="#contactScroll">Let’s talk</a>
+              <a class="btn-ghost" style="text-align:center" href="mailto:micotubice@gmail.com?subject=Virtual%20Assistant%20Role">Email me about a role</a></div>
           </div>
         </div>
       </section>
@@ -631,6 +741,18 @@
         </div>
       </section>
 
+      <section class="wow-sec" aria-label="how I work" style="padding-top:20px">
+        <div class="container">
+          <div class="wow-head"><h2 class="h2">How I work with you</h2><p>Simple, communicative, and easy to manage.</p></div>
+          <div class="steps">
+            <div class="step" data-reveal="bottom"><b>01</b><h4>Brief</h4><p>You share goals, references and deadlines. I confirm scope clearly.</p></div>
+            <div class="step" data-reveal="bottom" data-reveal-delay="0.15s"><b>02</b><h4>Build</h4><p>I design and develop, sharing progress so there are no surprises.</p></div>
+            <div class="step" data-reveal="bottom" data-reveal-delay="0.3s"><b>03</b><h4>Refine</h4><p>Your feedback gets applied fast until it is exactly right.</p></div>
+            <div class="step" data-reveal="bottom" data-reveal-delay="0.45s"><b>04</b><h4>Deliver</h4><p>Clean files, tidy handoff and ongoing support when you need it.</p></div>
+          </div>
+        </div>
+      </section>
+
       <section class="section contact" id="contactScroll" aria-label="contact">
         <div class="container">
           <div class="contact-card">
@@ -660,6 +782,10 @@
             </div>
 
             <form id="contactForm" action="https://formspree.io/f/xpwzzaaz" method="post" class="contact-form" style="width: 100%; box-sizing: border-box;">
+              <div class="form-group" style="margin-bottom: 15px; width: 100%;">
+                <label for="role" style="display: block; margin-bottom: 5px;">I'm hiring for</label>
+                <select id="role" name="role"><option>WordPress / Website Builder</option><option>Graphic Designer</option><option>Virtual Assistant</option><option>Something else</option></select>
+              </div>
               <div class="form-group" style="margin-bottom: 15px; width: 100%;">
                 <label for="email" style="display: block; margin-bottom: 5px;">Your Email</label>
                 <input type="email" id="email" name="email" class="form-input" style="width: 100%; box-sizing: border-box; padding: 10px;" required>
@@ -699,6 +825,8 @@
       </div>
     </div>
   </div>
+
+  <a href="#contactScroll" class="hire-fab" id="hireFab">Hire Me →</a>
 
   <button class="back-to-top" id="backToTopBtn" aria-label="Back to top">
     <i class="fas fa-arrow-up"></i>
@@ -943,6 +1071,34 @@
     });
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') closeLightbox();
+    });
+
+    /* ===== WOW LAYER JS ===== */
+    document.querySelectorAll('.role-btn').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('.role-btn,.role-panel').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      document.getElementById('role-' + b.dataset.role).classList.add('active');
+      const map = {wp:0, gd:1, va:2}; document.getElementById('role').selectedIndex = map[b.dataset.role];
+    }));
+    const countObs = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target, end = +el.dataset.count, t0 = performance.now();
+      (function tick(t){ const p = Math.min((t - t0) / 1400, 1); el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))) + (p === 1 ? el.dataset.suffix : '');
+        if (p < 1) requestAnimationFrame(tick); })(t0);
+      countObs.unobserve(el);
+    }), {threshold: .6});
+    document.querySelectorAll('[data-count]').forEach(el => countObs.observe(el));
+    const glow = document.getElementById('cursorGlow');
+    window.addEventListener('mousemove', e => { glow.style.left = e.clientX + 'px'; glow.style.top = e.clientY + 'px'; });
+    if (matchMedia('(hover:hover)').matches) document.querySelectorAll('.about-card,.step').forEach(c => {
+      c.addEventListener('mousemove', e => { const r = c.getBoundingClientRect();
+        c.style.transform = `perspective(700px) rotateX(${((e.clientY - r.top) / r.height - .5) * -6}deg) rotateY(${((e.clientX - r.left) / r.width - .5) * 6}deg) translateY(-4px)`; });
+      c.addEventListener('mouseleave', () => c.style.transform = '');
+    });
+    const fab = document.getElementById('hireFab'), contactSec = document.getElementById('contactScroll');
+    window.addEventListener('scroll', () => {
+      const nearContact = contactSec.getBoundingClientRect().top < innerHeight * .6;
+      fab.classList.toggle('show', scrollY > 500 && !nearContact);
     });
   </script>
 
